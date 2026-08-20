@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Learning Tracker</title>
+</head>
+
+<body>
+    <h1>Daily Learning Tracker</h1>
+
+    <form action="/progress" method="POST">
+
+        <label>Date</label>
+        <input type="date" name="date" required>
+
+        <br><br>
+
+        <label>Study Time</label>
+        <input type="text" name="studyTime" placeholder="2 hours" required>
+
+        <br><br>
+
+        <label>Topics</label>
+        <textarea name="topics" placeholder="SQL JOIN, GROUP BY" required></textarea>
+
+        <br><br>
+
+        <label>What I did</label>
+        <textarea name="workDone" placeholder="Practiced SQL queries"></textarea>
+
+        <br><br>
+
+        <label>Problems</label>
+        <textarea name="problems" placeholder="Confused about LEFT JOIN"></textarea>
+
+        <br><br>
+
+        <label>Tomorrow</label>
+        <textarea name="tomorrow" placeholder="Practice JOINs"></textarea>
+
+        <br><br>
+
+        <button type="submit">Save Progress</button>
+
+    </form>
+</body>
+</html>

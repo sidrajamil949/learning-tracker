@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Progress</title>
+</head>
+<body>
+
+    <h1>My Learning Progress</h1>
+
+    <% progresses.forEach(function(progress) { %>
+
+        <div>
+            <h2><%= progress.date %></h2>
+
+            <p><strong>Study Time:</strong> <%= progress.studyTime %></p>
+
+            <p><strong>Topics:</strong> <%= progress.topics %></p>
+
+            <p><strong>What I Did:</strong> <%= progress.workDone %></p>
+
+            <p><strong>Problems:</strong> <%= progress.problems %></p>
+
+            <p><strong>Tomorrow:</strong> <%= progress.tomorrow %></p>
+<form action="/progress/delete/<%= progress.id %>" method="POST">
+    <button type="submit">Delete</button>
+</form>
+<a href="/progress/edit/<%= progress.id %>">
+    Edit
+</a>
+
+<form action="/progress/delete/<%= progress.id %>" method="POST">
+    <button type="submit">Delete</button>
+</form>
+            <hr>
+        </div>
+
+    <% }) %>
+
+</body>
+</html>

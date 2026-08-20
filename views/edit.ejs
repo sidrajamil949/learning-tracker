@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Progress</title>
+</head>
+
+<body>
+
+    <h1>Edit Progress</h1>
+
+    <form action="/progress/update/<%= progress.id %>" method="POST">
+
+        <label>Date</label>
+        <input
+            type="date"
+            name="date"
+            value="<%= progress.date %>"
+            required
+        >
+
+        <br><br>
+
+        <label>Study Time</label>
+        <input
+            type="text"
+            name="studyTime"
+            value="<%= progress.studyTime %>"
+            required
+        >
+
+        <br><br>
+
+        <label>Topics</label>
+        <textarea name="topics" required><%= progress.topics %></textarea>
+
+        <br><br>
+
+        <label>What I Did</label>
+        <textarea name="workDone"><%= progress.workDone %></textarea>
+
+        <br><br>
+
+        <label>Problems</label>
+        <textarea name="problems"><%= progress.problems %></textarea>
+
+        <br><br>
+
+        <label>Tomorrow</label>
+        <textarea name="tomorrow"><%= progress.tomorrow %></textarea>
+
+        <br><br>
+
+        <button type="submit">Update Progress</button>
+
+    </form>
+
+</body>
+</html>
