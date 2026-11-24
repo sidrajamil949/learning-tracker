@@ -1,58 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Edit Progress</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Progress - Learning Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Learning<strong>Tracker</strong></span>
+            </a>
+            <div class="nav-links">
+                <a href="/progress" class="btn btn-secondary"><i class="fa-solid fa-list-check"></i> All Progress</a>
+                <a href="/" class="btn btn-primary"><i class="fa-solid fa-plus"></i> New Entry</a>
+            </div>
+        </div>
+    </nav>
 
-    <h1>Edit Progress</h1>
+    <div class="container">
+        <div class="form-card">
+            <div style="margin-bottom: 24px;">
+                <h1 class="page-title"><i class="fa-solid fa-pen-to-square" style="color: var(--primary);"></i> Edit Study Session</h1>
+                <p class="page-subtitle">Update session details, topics, or goals.</p>
+            </div>
 
-    <form action="/progress/update/<%= progress.id %>" method="POST">
+            <form action="/progress/update/<%= progress.id %>" method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="date"><i class="fa-regular fa-calendar"></i> Date</label>
+                        <input type="date" id="date" name="date" value="<%= progress.date %>" required>
+                    </div>
 
-        <label>Date</label>
-        <input
-            type="date"
-            name="date"
-            value="<%= progress.date %>"
-            required
-        >
+                    <div class="form-group">
+                        <label for="studyTime"><i class="fa-solid fa-stopwatch"></i> Study Time</label>
+                        <input type="text" id="studyTime" name="studyTime" value="<%= progress.studyTime %>" required>
+                    </div>
 
-        <br><br>
+                    <div class="form-group full">
+                        <label for="topics"><i class="fa-solid fa-tags"></i> Topics Covered</label>
+                        <input type="text" id="topics" name="topics" value="<%= progress.topics %>" required>
+                    </div>
 
-        <label>Study Time</label>
-        <input
-            type="text"
-            name="studyTime"
-            value="<%= progress.studyTime %>"
-            required
-        >
+                    <div class="form-group full">
+                        <label for="workDone"><i class="fa-solid fa-circle-check"></i> What I Did</label>
+                        <textarea id="workDone" name="workDone"><%= progress.workDone %></textarea>
+                    </div>
 
-        <br><br>
+                    <div class="form-group full">
+                        <label for="problems"><i class="fa-solid fa-triangle-exclamation"></i> Problems / Blockers Encountered</label>
+                        <textarea id="problems" name="problems"><%= progress.problems %></textarea>
+                    </div>
 
-        <label>Topics</label>
-        <textarea name="topics" required><%= progress.topics %></textarea>
+                    <div class="form-group full">
+                        <label for="tomorrow"><i class="fa-solid fa-bullseye"></i> Goal for Tomorrow</label>
+                        <textarea id="tomorrow" name="tomorrow"><%= progress.tomorrow %></textarea>
+                    </div>
+                </div>
 
-        <br><br>
-
-        <label>What I Did</label>
-        <textarea name="workDone"><%= progress.workDone %></textarea>
-
-        <br><br>
-
-        <label>Problems</label>
-        <textarea name="problems"><%= progress.problems %></textarea>
-
-        <br><br>
-
-        <label>Tomorrow</label>
-        <textarea name="tomorrow"><%= progress.tomorrow %></textarea>
-
-        <br><br>
-
-        <button type="submit">Update Progress</button>
-
-    </form>
-
+                <div class="form-actions">
+                    <a href="/progress" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Update Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </body>
 </html>

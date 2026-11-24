@@ -1,40 +1,129 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Progress</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Progress - Learning Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>Learning<strong>Tracker</strong></span>
+            </a>
+            <div class="nav-links">
+                <a href="/progress" class="btn btn-secondary"><i class="fa-solid fa-list-check"></i> All Progress</a>
+                <a href="/" class="btn btn-primary"><i class="fa-solid fa-plus"></i> New Entry</a>
+            </div>
+        </div>
+    </nav>
 
-    <h1>My Learning Progress</h1>
-
-    <% progresses.forEach(function(progress) { %>
-
-        <div>
-            <h2><%= progress.date %></h2>
-
-            <p><strong>Study Time:</strong> <%= progress.studyTime %></p>
-
-            <p><strong>Topics:</strong> <%= progress.topics %></p>
-
-            <p><strong>What I Did:</strong> <%= progress.workDone %></p>
-
-            <p><strong>Problems:</strong> <%= progress.problems %></p>
-
-            <p><strong>Tomorrow:</strong> <%= progress.tomorrow %></p>
-<form action="/progress/delete/<%= progress.id %>" method="POST">
-    <button type="submit">Delete</button>
-</form>
-<a href="/progress/edit/<%= progress.id %>">
-    Edit
-</a>
-
-<form action="/progress/delete/<%= progress.id %>" method="POST">
-    <button type="submit">Delete</button>
-</form>
-            <hr>
+    <div class="container">
+        <!-- Stats Summary -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value"><%= progresses ? progresses.length : 0 %></div>
+                    <div class="stat-label">Total Sessions Logged</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value">
+                        <%= (progresses && progresses.length > 0) ? progresses[0].date : 'None yet' %>
+                    </div>
+                    <div class="stat-label">Latest Learning Date</div>
+                </div>
+            </div>
         </div>
 
-    <% }) %>
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Learning History</h1>
+                <p class="page-subtitle">Track your daily study milestones and problem-solving logs</p>
+            </div>
+            <a href="/" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Log Today's Study</a>
+        </div>
 
+        <% if (progresses && progresses.length > 0) { %>
+            <% progresses.forEach(function(progress) { %>
+                <div class="card">
+                    <div class="card-top">
+                        <div class="date-title">
+                            <i class="fa-regular fa-calendar" style="color: var(--primary);"></i>
+                            <%= progress.date %>
+                        </div>
+                        <span class="badge">
+                            <i class="fa-solid fa-stopwatch"></i>
+                            <%= progress.studyTime %>
+                        </span>
+                    </div>
+
+                    <div class="entry-section">
+                        <div class="entry-section-label">
+                            <i class="fa-solid fa-tags"></i> Topics Covered
+                        </div>
+                        <div class="entry-content">
+                            <strong><%= progress.topics %></strong>
+                        </div>
+                    </div>
+
+                    <% if (progress.workDone) { %>
+                        <div class="entry-section">
+                            <div class="entry-section-label">
+                                <i class="fa-solid fa-circle-check"></i> What I Did
+                            </div>
+                            <div class="entry-content"><%= progress.workDone %></div>
+                        </div>
+                    <% } %>
+
+                    <% if (progress.problems) { %>
+                        <div class="highlight-box warning">
+                            <div class="entry-section-label">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Problems / Blockers Faced
+                            </div>
+                            <div class="entry-content"><%= progress.problems %></div>
+                        </div>
+                    <% } %>
+
+                    <% if (progress.tomorrow) { %>
+                        <div class="highlight-box success">
+                            <div class="entry-section-label">
+                                <i class="fa-solid fa-bullseye"></i> Goal for Tomorrow
+                            </div>
+                            <div class="entry-content"><%= progress.tomorrow %></div>
+                        </div>
+                    <% } %>
+
+                    <div class="card-actions">
+                        <a href="/progress/edit/<%= progress.id %>" class="btn btn-secondary">
+                            <i class="fa-regular fa-pen-to-square"></i> Edit
+                        </a>
+                        <form action="/progress/delete/<%= progress.id %>" method="POST" onsubmit="return confirm('Are you sure you want to delete this study log?');" style="margin: 0;">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fa-regular fa-trash-can"></i> Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="empty-state">
+                <div class="empty-icon">📖</div>
+                <h3>No study entries recorded yet</h3>
+                <p>Start tracking your study habits, topics, and daily reflections.</p>
+                <a href="/" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Your First Entry</a>
+            </div>
+        <% } %>
+    </div>
 </body>
 </html>

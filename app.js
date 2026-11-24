@@ -6,16 +6,46 @@ const app = express();
 const User = require("./models/user");
 const Progress = require("./models/progress");
 
-User.hasMany(Progress);
-Progress.belongsTo(User);
+User.hasMany(Progress, { foreignKey: "userId", onDelete: "CASCADE" });
+Progress.belongsTo(User, { foreignKey: "userId" });
 
 app.set("view engine", "ejs");
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(express.static("public"));
 
 app.get("/", (req, res) => {
   res.render("index");
+});
+
+app.post("/progress", async (req, res) => {
+  try {
+    const { date, studyTime, topics, workDone, problems, tomorrow } = req.body;
+
+    let user = await User.findOne();
+    if (!user) {
+      user = await User.create({
+        name: "Sidra",
+        email: "sidra@example.com"
+      });
+    }
+
+    await Progress.create({
+      date,
+      studyTime,
+      topics,
+      workDone,
+      problems,
+      tomorrow,
+      userId: user.id
+    });
+
+    res.redirect("/progress");
+  } catch (error) {
+    console.log(error);
+    res.status(500).send("Something went wrong");
+  }
 });
 
 app.post("/progress/update/:id", async (req, res) => {
@@ -62,12 +92,14 @@ sequelize.sync()
   });
 app.get("/progress", async (req, res) => {
     try {
-        const progresses = await Progress.findAll();
+        const progresses = await Progress.findAll({
+            order: [["date", "DESC"], ["id", "DESC"]]
+        });
 
         res.render("progress", { progresses });
     } catch (error) {
         console.log(error);
-        res.status(500).send("Something went wrong");
+        res.status(500).send("Something went wrong: " + (error.message || error));
     }
 });
 
